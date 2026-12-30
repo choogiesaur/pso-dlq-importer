@@ -64,20 +64,21 @@
       A GameCube quest <strong>.qst</strong> (online or download), or the quest's <strong>.bin</strong> and
       <strong>.dat</strong> pair. Compressed or raw is detected automatically.
     </p>
-    <div class="field bundled-field">
-      <label for="bundled-select"><span>Or start from a bundled example quest</span></label>
-      <div class="button-row">
-        <select id="bundled-select">
-          <option value="" selected>Choose an example…</option>
-        </select>
-        <button type="button" id="bundled-load" class="secondary" disabled>Load</button>
-      </div>
-      <p id="bundled-blurb" class="hint small"></p>
-    </div>
     <div id="quest-drop" class="drop-zone" tabindex="0">
       <span class="drop-zone-placeholder">Drag a <strong>.qst</strong>, or a <strong>.bin</strong> and <strong>.dat</strong>, here — or click to choose</span>
       <div id="quest-files" class="loaded-files"></div>
       <input type="file" id="quest-input" multiple hidden accept=".qst,.bin,.dat" />
+    </div>
+    <div id="bundled-block" class="bundled-block">
+      <label class="bundled-toggle"><input type="checkbox" id="bundled-check" /> Or start from a bundled example quest</label>
+      <div class="field bundled-field" id="bundled-field" hidden>
+        <div class="button-row">
+          <select id="bundled-select">
+            <option value="" selected>Choose an example…</option>
+          </select>
+          <button type="button" id="bundled-load" class="secondary" disabled>Load</button>
+        </div>
+      </div>
     </div>
     <p id="quest-status" class="status"></p>
     <p id="quest-error" class="error"></p>

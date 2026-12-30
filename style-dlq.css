@@ -142,12 +142,26 @@
   margin-top: 1rem;
 }
 
-/* ---- bundled-quest picker (step 2) ---- */
+/* ---- bundled-quest picker (step 2), tucked under a checkbox below the drop ---- */
+.bundled-block {
+  margin-top: 0.75rem;
+}
+.bundled-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.bundled-toggle input {
+  accent-color: var(--accent);
+}
 .bundled-field {
-  margin-bottom: 1rem;
+  margin: 0.6rem 0 0;
 }
 .bundled-field .button-row {
-  margin-top: 0.3rem;
+  margin-top: 0;
 }
 .bundled-field select {
   flex: 1 1 220px;
@@ -155,9 +169,6 @@
 }
 .bundled-field #bundled-load {
   flex: 0 0 auto;
-}
-#bundled-blurb:empty {
-  display: none;
 }
 
 details.advanced {

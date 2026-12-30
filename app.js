@@ -310,9 +310,11 @@ async function loadBundledQuest(file) {
 }
 
 // Fetch the bundled-quest manifest and fill the picker. A missing or broken
-// manifest just hides the picker; dropping files still works.
+// manifest just hides the whole block; dropping files still works. The picker
+// itself is kept behind a checkbox. The dropdown name is only a label — the
+// quest's real metadata is read from the file on load and shown in step 3.
 async function loadBundledManifest() {
-  const field = document.querySelector(".bundled-field");
+  const block = $("bundled-block");
   const select = $("bundled-select");
   try {
     const res = await fetch("./quests/quests.json");
@@ -320,34 +322,23 @@ async function loadBundledManifest() {
     const manifest = await res.json();
     const quests = manifest.quests || [];
     if (quests.length === 0) throw new Error("empty");
-    const byCategory = new Map();
     for (const q of quests) {
-      const cat = q.category || "Quests";
-      if (!byCategory.has(cat)) byCategory.set(cat, []);
-      byCategory.get(cat).push(q);
+      const opt = document.createElement("option");
+      opt.value = q.file;
+      opt.textContent = q.name;
+      select.appendChild(opt);
     }
-    const blurbs = {};
-    for (const [cat, list] of byCategory) {
-      const group = document.createElement("optgroup");
-      group.label = cat;
-      for (const q of list) {
-        const opt = document.createElement("option");
-        opt.value = q.file;
-        opt.textContent = q.name;
-        group.appendChild(opt);
-        blurbs[q.file] = q.blurb || "";
-      }
-      select.appendChild(group);
-    }
+    $("bundled-check").addEventListener("change", (e) => {
+      $("bundled-field").hidden = !e.target.checked;
+    });
     select.addEventListener("change", () => {
       $("bundled-load").disabled = !select.value;
-      $("bundled-blurb").textContent = blurbs[select.value] || "";
     });
     $("bundled-load").addEventListener("click", () => {
       if (select.value) loadBundledQuest(select.value);
     });
   } catch {
-    if (field) field.hidden = true;
+    if (block) block.hidden = true;
   }
 }
 
