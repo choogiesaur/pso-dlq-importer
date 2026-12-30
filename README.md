@@ -26,7 +26,8 @@ only (no Dreamcast).
    any of them before converting — along with the game language it lists under.
 4. **Banner & icon.** Optionally upload a **banner image** (96 × 32, a 3 : 1
    strip — any picture is scaled to fit and cropped if its shape doesn't match)
-   and a custom icon (32 × 32, otherwise a download arrow), with a live preview.
+   and a custom icon (32 × 32), with a live preview. The defaults are the stock
+   PSO Episode I & II banner and a download-arrow icon.
 5. **Generate.** Download the two encrypted **`.gci`** files, or import the
    quest straight into the loaded `.raw` card and download the new card. A small
    card can be **grown** (up to 64 Mbit) in place, keeping every existing save.
