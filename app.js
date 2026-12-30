@@ -331,10 +331,8 @@ async function loadBundledManifest() {
     $("bundled-check").addEventListener("change", (e) => {
       $("bundled-field").hidden = !e.target.checked;
     });
+    // Load as soon as a quest is picked — no separate button.
     select.addEventListener("change", () => {
-      $("bundled-load").disabled = !select.value;
-    });
-    $("bundled-load").addEventListener("click", () => {
       if (select.value) loadBundledQuest(select.value);
     });
   } catch {

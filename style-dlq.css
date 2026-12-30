@@ -160,16 +160,6 @@
 .bundled-field {
   margin: 0.6rem 0 0;
 }
-.bundled-field .button-row {
-  margin-top: 0;
-}
-.bundled-field select {
-  flex: 1 1 220px;
-  min-width: 0;
-}
-.bundled-field #bundled-load {
-  flex: 0 0 auto;
-}
 
 details.advanced {
   margin: 0 0 0.5rem;
