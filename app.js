@@ -30,7 +30,7 @@ import {
   ICON_W,
   ICON_H,
 } from "./lib/banner.js";
-import { downloadBytes, addSaveHint } from "./lib/download.js";
+import { downloadBytes } from "./lib/download.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -274,7 +274,8 @@ function renderPreviews() {
   const ip = $("icon-preview");
   bp.innerHTML = "";
   ip.innerHTML = "";
-  bp.appendChild(rgb5a3ToCanvas(state.banner, BANNER_W, BANNER_H, 3));
+  // Same scale for both, so the 32px-tall banner and icon render the same height.
+  bp.appendChild(rgb5a3ToCanvas(state.banner, BANNER_W, BANNER_H, 4));
   ip.appendChild(rgb5a3ToCanvas(state.icon, ICON_W, ICON_H, 4));
 }
 
@@ -465,7 +466,6 @@ function init() {
   $("gen-card").addEventListener("click", generateCard);
   $("grow-apply").addEventListener("click", growCard);
   $("grow-download").addEventListener("click", () => anchorDownload(state.cardBytes, withQuestSuffix(state.cardName)));
-  addSaveHint($("gen-card"));
 
   renderPreviews();
   updateButtons();

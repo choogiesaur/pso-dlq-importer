@@ -110,7 +110,7 @@
       These show in the GameCube card manager. The banner is <strong>96 × 32</strong> (a wide 3 : 1 strip); any picture
       is scaled to fit and cropped if its shape doesn't match.
     </p>
-    <div class="grid-2">
+    <div class="grid-2 banner-grid">
       <div class="col">
         <div class="field">
           <label for="banner-input">Banner image</label>
@@ -169,6 +169,10 @@
       <button type="button" id="gen-gci" disabled>Download the two .gci files</button>
       <button type="button" id="gen-card" disabled>Import into the loaded card &amp; download .raw</button>
     </div>
+    <p class="hint">
+      These output files are encrypted with your serial for your original PSO memory card. Import them with
+      Dolphin Memory Card Manager or GCMM.
+    </p>
     <p id="gen-status" class="status"></p>
     <p id="gen-error" class="error"></p>
 
