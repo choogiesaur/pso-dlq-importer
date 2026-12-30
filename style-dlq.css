@@ -142,6 +142,24 @@
   margin-top: 1rem;
 }
 
+/* ---- bundled-quest picker (step 2) ---- */
+.bundled-field {
+  margin-bottom: 1rem;
+}
+.bundled-field .button-row {
+  margin-top: 0.3rem;
+}
+.bundled-field select {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.bundled-field #bundled-load {
+  flex: 0 0 auto;
+}
+#bundled-blurb:empty {
+  display: none;
+}
+
 details.advanced {
   margin: 0 0 0.5rem;
 }

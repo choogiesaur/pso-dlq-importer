@@ -1,0 +1,41 @@
+{
+  "note": "Bundled example quests. Each is a standard GameCube Episode I & II quest .qst, loaded over fetch() and run through the same path as a dropped file. See quest metadata (name/short/long) is read from the file itself when loaded.",
+  "quests": [
+    {
+      "file": "maximum-attack-2-v2.qst",
+      "name": "MAXIMUM ATTACK 2 Ver2",
+      "blurb": "Co-op survival onslaught — the classic MA2.",
+      "category": "Maximum Attack"
+    },
+    {
+      "file": "maximum-attack-1-v2.qst",
+      "name": "MAXIMUM ATTACK 1 Ver2",
+      "blurb": "The original teamwork survival gauntlet.",
+      "category": "Maximum Attack"
+    },
+    {
+      "file": "phantasmal-world-1.qst",
+      "name": "Phantasmal World #1",
+      "blurb": "Clear the monsters from Gal Da Val Island.",
+      "category": "Hunts"
+    },
+    {
+      "file": "rr.qst",
+      "name": "Tyrell's Last Hope",
+      "blurb": "Track down Red Ring Rico.",
+      "category": "Hunts"
+    },
+    {
+      "file": "christmas.qst",
+      "name": "Pioneer Christmas",
+      "blurb": "Deliver the cake wrapping paper — holiday event.",
+      "category": "Events"
+    },
+    {
+      "file": "halloween.qst",
+      "name": "Pioneer Halloween",
+      "blurb": "Find the fabled \"Cake\" for the children — event.",
+      "category": "Events"
+    }
+  ]
+}

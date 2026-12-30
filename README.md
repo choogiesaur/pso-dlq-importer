@@ -19,7 +19,8 @@ only (no Dreamcast).
    Hunter's License), or choose offline (serial 0).
 2. **Load the quest.** A GameCube quest **`.qst`** (online or download), or the
    quest's **`.bin` + `.dat`** pair. PRS-compressed or raw is detected
-   automatically.
+   automatically. Or pick one of the **bundled example quests** from the
+   dropdown instead of supplying your own.
 3. **Quest details.** The quest's **name**, **short description** and **long
    description** are read from its header and filled into editable fields — tweak
    any of them before converting — along with the game language it lists under.
@@ -55,8 +56,9 @@ onto the card.
 ## Layout
 
 ```
-index.html         the tool (four steps)
+index.html         the tool (five steps)
 app.js             UI wiring
+quests/            bundled example quests + quests.json manifest
 style*.css         theme (shared with the PSO Save Editor) + this tool's layout
 lib/
   quest.js         build the encrypted download-quest .gci pair; parse .qst

@@ -64,6 +64,16 @@
       A GameCube quest <strong>.qst</strong> (online or download), or the quest's <strong>.bin</strong> and
       <strong>.dat</strong> pair. Compressed or raw is detected automatically.
     </p>
+    <div class="field bundled-field">
+      <label for="bundled-select"><span>Or start from a bundled example quest</span></label>
+      <div class="button-row">
+        <select id="bundled-select">
+          <option value="" selected>Choose an example…</option>
+        </select>
+        <button type="button" id="bundled-load" class="secondary" disabled>Load</button>
+      </div>
+      <p id="bundled-blurb" class="hint small"></p>
+    </div>
     <div id="quest-drop" class="drop-zone" tabindex="0">
       <span class="drop-zone-placeholder">Drag a <strong>.qst</strong>, or a <strong>.bin</strong> and <strong>.dat</strong>, here — or click to choose</span>
       <div id="quest-files" class="loaded-files"></div>

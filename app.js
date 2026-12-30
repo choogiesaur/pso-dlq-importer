@@ -235,54 +235,120 @@ function resolveSerialFromLoaded() {
 }
 
 // ---------------------------------------------------------------- step 2: quest
+// Classify one quest file (by name + bytes) into state.bin/state.dat. A .qst
+// yields both; a .bin or .dat fills one half. Throws on a bad .qst; sets a
+// per-file message for an unrecognised extension.
+function classifyQuestFile(name, bytes) {
+  const lower = name.toLowerCase();
+  if (lower.endsWith(".qst")) {
+    const q = questFilesFromQst(bytes);
+    state.bin = { ...q.bin, label: `${name} → ${q.binName} (${q.download ? "download" : "online"} .qst)` };
+    state.dat = { ...q.dat, label: `${name} → ${q.datName} (${q.download ? "download" : "online"} .qst)` };
+  } else if (lower.endsWith(".bin")) {
+    const compressed = sniffCompressed(bytes, true);
+    state.bin = { bytes, compressed, label: `${name} (.bin, ${compressed ? "compressed" : "raw"})` };
+  } else if (lower.endsWith(".dat")) {
+    const compressed = sniffCompressed(bytes, false);
+    state.dat = { bytes, compressed, label: `${name} (.dat, ${compressed ? "compressed" : "raw"})` };
+  } else {
+    setMsg($("quest-error"), `${name}: expected a .qst, .bin or .dat file.`, "error");
+  }
+}
+
+// After one or more files are classified: refresh the file list, fill the
+// editable detail fields from the .bin, and report what's loaded.
+function finishQuestLoad() {
+  const labels = [state.bin?.label, state.dat?.label].filter(Boolean);
+  showLoadedFiles($("quest-drop"), $("quest-files"), labels);
+
+  if (state.bin) {
+    try {
+      const meta = readQuestMeta(state.bin.bytes, state.bin.compressed);
+      state.questName = meta.name;
+      // Fill the editable fields from the quest (step 3).
+      $("quest-name").value = meta.name;
+      $("short-desc").value = meta.shortDescription;
+      $("long-desc").value = meta.longDescription;
+      // Refresh the character counters for the values just loaded.
+      for (const id of ["quest-name", "short-desc", "long-desc"]) $(id).dispatchEvent(new Event("input"));
+      if (meta.name) $("title-input").placeholder = meta.name;
+    } catch {
+      state.questName = "";
+    }
+  }
+  const have = [state.bin ? "bin" : null, state.dat ? "dat" : null].filter(Boolean);
+  if (state.bin && state.dat) {
+    setMsg($("quest-status"), `Quest ready${state.questName ? `: “${state.questName}”` : ""}.`, "ok");
+  } else {
+    setMsg($("quest-status"), `Loaded the ${have.join(" and ")}. Still need the ${state.bin ? ".dat" : ".bin"}.`, "");
+  }
+  updateButtons();
+}
+
 async function handleQuestFiles(files) {
   setMsg($("quest-error"), "");
   try {
-    for (const file of files) {
-      const bytes = await readFile(file);
-      const lower = file.name.toLowerCase();
-      if (lower.endsWith(".qst")) {
-        const q = questFilesFromQst(bytes);
-        state.bin = { ...q.bin, label: `${file.name} → ${q.binName} (${q.download ? "download" : "online"} .qst)` };
-        state.dat = { ...q.dat, label: `${file.name} → ${q.datName} (${q.download ? "download" : "online"} .qst)` };
-      } else if (lower.endsWith(".bin")) {
-        const compressed = sniffCompressed(bytes, true);
-        state.bin = { bytes, compressed, label: `${file.name} (.bin, ${compressed ? "compressed" : "raw"})` };
-      } else if (lower.endsWith(".dat")) {
-        const compressed = sniffCompressed(bytes, false);
-        state.dat = { bytes, compressed, label: `${file.name} (.dat, ${compressed ? "compressed" : "raw"})` };
-      } else {
-        setMsg($("quest-error"), `${file.name}: expected a .qst, .bin or .dat file.`, "error");
-      }
-    }
-    const labels = [state.bin?.label, state.dat?.label].filter(Boolean);
-    showLoadedFiles($("quest-drop"), $("quest-files"), labels);
-
-    if (state.bin) {
-      try {
-        const meta = readQuestMeta(state.bin.bytes, state.bin.compressed);
-        state.questName = meta.name;
-        // Fill the editable fields from the quest (step 3).
-        $("quest-name").value = meta.name;
-        $("short-desc").value = meta.shortDescription;
-        $("long-desc").value = meta.longDescription;
-        // Refresh the character counters for the values just loaded.
-        for (const id of ["quest-name", "short-desc", "long-desc"]) $(id).dispatchEvent(new Event("input"));
-        if (meta.name) $("title-input").placeholder = meta.name;
-      } catch {
-        state.questName = "";
-      }
-    }
-    const have = [state.bin ? "bin" : null, state.dat ? "dat" : null].filter(Boolean);
-    if (state.bin && state.dat) {
-      setMsg($("quest-status"), `Quest ready${state.questName ? `: “${state.questName}”` : ""}.`, "ok");
-    } else {
-      setMsg($("quest-status"), `Loaded the ${have.join(" and ")}. Still need the ${state.bin ? ".dat" : ".bin"}.`, "");
-    }
+    for (const file of files) classifyQuestFile(file.name, await readFile(file));
   } catch (e) {
     setMsg($("quest-error"), e.message, "error");
   }
-  updateButtons();
+  finishQuestLoad();
+}
+
+// Load one of the repo's bundled example quests over fetch(), then run it
+// through exactly the same path as a dropped file.
+async function loadBundledQuest(file) {
+  setMsg($("quest-error"), "");
+  try {
+    const res = await fetch(`./quests/${file}`);
+    if (!res.ok) throw new Error(`could not load ${file} (${res.status})`);
+    classifyQuestFile(file, new Uint8Array(await res.arrayBuffer()));
+  } catch (e) {
+    setMsg($("quest-error"), e.message, "error");
+  }
+  finishQuestLoad();
+}
+
+// Fetch the bundled-quest manifest and fill the picker. A missing or broken
+// manifest just hides the picker; dropping files still works.
+async function loadBundledManifest() {
+  const field = document.querySelector(".bundled-field");
+  const select = $("bundled-select");
+  try {
+    const res = await fetch("./quests/quests.json");
+    if (!res.ok) throw new Error(String(res.status));
+    const manifest = await res.json();
+    const quests = manifest.quests || [];
+    if (quests.length === 0) throw new Error("empty");
+    const byCategory = new Map();
+    for (const q of quests) {
+      const cat = q.category || "Quests";
+      if (!byCategory.has(cat)) byCategory.set(cat, []);
+      byCategory.get(cat).push(q);
+    }
+    const blurbs = {};
+    for (const [cat, list] of byCategory) {
+      const group = document.createElement("optgroup");
+      group.label = cat;
+      for (const q of list) {
+        const opt = document.createElement("option");
+        opt.value = q.file;
+        opt.textContent = q.name;
+        group.appendChild(opt);
+        blurbs[q.file] = q.blurb || "";
+      }
+      select.appendChild(group);
+    }
+    select.addEventListener("change", () => {
+      $("bundled-load").disabled = !select.value;
+      $("bundled-blurb").textContent = blurbs[select.value] || "";
+    });
+    $("bundled-load").addEventListener("click", () => {
+      if (select.value) loadBundledQuest(select.value);
+    });
+  } catch {
+    if (field) field.hidden = true;
+  }
 }
 
 // ---------------------------------------------------------------- step 3: banner
@@ -483,6 +549,8 @@ function init() {
   $("gen-card").addEventListener("click", generateCard);
   $("grow-apply").addEventListener("click", growCard);
   $("grow-download").addEventListener("click", () => anchorDownload(state.cardBytes, withQuestSuffix(state.cardName)));
+
+  loadBundledManifest();
 
   setupCounter("quest-name", "quest-name-count");
   setupCounter("short-desc", "short-desc-count");
