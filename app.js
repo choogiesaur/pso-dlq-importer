@@ -528,9 +528,12 @@ function init() {
       setMsg($("gen-error"), err.message, "error");
     }
   });
-  $("icon-reset").addEventListener("click", () => {
+  $("reset-images").addEventListener("click", () => {
+    state.bannerImg = null;
     state.iconImg = null;
+    $("banner-input").value = "";
     $("icon-input").value = "";
+    recomputeBanner();
     recomputeIcon();
   });
 
