@@ -79,11 +79,11 @@
     <p class="hint">Read from the quest when you load it. Edit any of it before converting.</p>
     <div class="grid-2">
       <div class="field">
-        <label for="quest-name">Quest name</label>
+        <label for="quest-name"><span>Quest name</span><span class="count" id="quest-name-count"></span></label>
         <input type="text" id="quest-name" maxlength="31" placeholder="load a quest to fill this in" />
       </div>
       <div class="field">
-        <label for="language-select">Game language it lists under</label>
+        <label for="language-select"><span>Game language it lists under</span></label>
         <select id="language-select">
           <option value="english" selected>English (USA)</option>
           <option value="japanese">Japanese</option>
@@ -94,12 +94,12 @@
       </div>
     </div>
     <div class="field">
-      <label for="short-desc">Short description <span class="muted">(one line, shown in the quest list)</span></label>
-      <input type="text" id="short-desc" placeholder="load a quest to fill this in" />
+      <label for="short-desc"><span>Short description <span class="muted">(one line, shown in the quest list)</span></span><span class="count" id="short-desc-count"></span></label>
+      <input type="text" id="short-desc" maxlength="127" placeholder="load a quest to fill this in" />
     </div>
     <div class="field">
-      <label for="long-desc">Long description <span class="muted">(shown on the quest info screen)</span></label>
-      <textarea id="long-desc" rows="4" placeholder="load a quest to fill this in"></textarea>
+      <label for="long-desc"><span>Long description <span class="muted">(shown on the quest info screen)</span></span><span class="count" id="long-desc-count"></span></label>
+      <textarea id="long-desc" rows="4" maxlength="287" placeholder="load a quest to fill this in"></textarea>
     </div>
   </section>
 

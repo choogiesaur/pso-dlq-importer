@@ -33,6 +33,22 @@
   color: var(--muted);
   font-weight: 600;
 }
+.field > label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.count {
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.count.over {
+  color: var(--error);
+}
 .field-label {
   display: block;
   margin-bottom: 0.4rem;

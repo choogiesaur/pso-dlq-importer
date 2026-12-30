@@ -61,6 +61,21 @@ function readFile(file) {
   });
 }
 
+// Live "used / max" counter for a length-limited field. Reads the max from the
+// element's maxlength. Marks the count red if the value (e.g. one loaded from a
+// quest) exceeds the limit.
+function setupCounter(fieldId, countId) {
+  const el = $(fieldId);
+  const out = $(countId);
+  const max = el.maxLength;
+  const update = () => {
+    out.textContent = `${el.value.length} / ${max}`;
+    out.classList.toggle("over", el.value.length > max);
+  };
+  el.addEventListener("input", update);
+  update();
+}
+
 function setMsg(el, text, kind = "") {
   el.textContent = text || "";
   el.className = kind === "error" ? "error" : kind === "ok" ? "status ok" : "status";
@@ -251,6 +266,8 @@ async function handleQuestFiles(files) {
         $("quest-name").value = meta.name;
         $("short-desc").value = meta.shortDescription;
         $("long-desc").value = meta.longDescription;
+        // Refresh the character counters for the values just loaded.
+        for (const id of ["quest-name", "short-desc", "long-desc"]) $(id).dispatchEvent(new Event("input"));
         if (meta.name) $("title-input").placeholder = meta.name;
       } catch {
         state.questName = "";
@@ -466,6 +483,10 @@ function init() {
   $("gen-card").addEventListener("click", generateCard);
   $("grow-apply").addEventListener("click", growCard);
   $("grow-download").addEventListener("click", () => anchorDownload(state.cardBytes, withQuestSuffix(state.cardName)));
+
+  setupCounter("quest-name", "quest-name-count");
+  setupCounter("short-desc", "short-desc-count");
+  setupCounter("long-desc", "long-desc-count");
 
   renderPreviews();
   updateButtons();
