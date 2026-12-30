@@ -16,7 +16,7 @@ import {
   importGciFiles,
   resizeCard,
 } from "./lib/cardImport.js";
-import { buildDownloadQuest, questNameFromBin, questFilesFromQst } from "./lib/quest.js";
+import { buildDownloadQuest, readQuestMeta, questFilesFromQst } from "./lib/quest.js";
 import { sniffCompressed } from "./lib/prs.js";
 import {
   loadImage,
@@ -245,8 +245,13 @@ async function handleQuestFiles(files) {
 
     if (state.bin) {
       try {
-        state.questName = questNameFromBin(state.bin.bytes, state.bin.compressed);
-        if (state.questName) $("title-input").placeholder = state.questName;
+        const meta = readQuestMeta(state.bin.bytes, state.bin.compressed);
+        state.questName = meta.name;
+        // Fill the editable fields from the quest (step 3).
+        $("quest-name").value = meta.name;
+        $("short-desc").value = meta.shortDescription;
+        $("long-desc").value = meta.longDescription;
+        if (meta.name) $("title-input").placeholder = meta.name;
       } catch {
         state.questName = "";
       }
@@ -321,7 +326,14 @@ function buildQuest(index) {
     banner: state.banner,
     icon: state.icon,
     index,
+    name: $("quest-name").value,
+    shortDescription: $("short-desc").value,
+    longDescription: $("long-desc").value,
   });
+}
+
+function warningSuffix(res) {
+  return res.warnings?.length ? ` (${res.warnings.join("; ")})` : "";
 }
 
 async function generateGci() {
@@ -332,7 +344,7 @@ async function generateGci() {
     for (const f of res.files) anchorDownload(f.bytes, f.filename);
     setMsg(
       $("gen-status"),
-      `Built “${res.title}” for serial ${state.serial} at index ${res.index}: downloaded ${res.files.map((f) => f.filename).join(" and ")}.`,
+      `Built “${res.title}” for serial ${state.serial} at index ${res.index}: downloaded ${res.files.map((f) => f.filename).join(" and ")}.${warningSuffix(res)}`,
       "ok"
     );
   } catch (e) {
@@ -363,7 +375,7 @@ async function generateCard() {
   if (saved) {
     setMsg(
       $("gen-status"),
-      `Imported “${res.title}” into the card at index ${res.index}; ${result.freeBlocks} blocks free. ${result.notes.join("; ")}.`,
+      `Imported “${res.title}” into the card at index ${res.index}; ${result.freeBlocks} blocks free. ${result.notes.join("; ")}.${warningSuffix(res)}`,
       "ok"
     );
   }

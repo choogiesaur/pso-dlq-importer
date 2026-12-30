@@ -1,26 +1,108 @@
-/* Extra layout for the download-quest importer, on top of the shared
-   style.css / style-ragol.css theme copied from the PSO Save Editor. */
+/* Layout for the download-quest importer, on top of the shared style.css /
+   style-ragol.css theme copied from the PSO Save Editor. Goal: everything
+   lines up on a single grid, with one consistent field style throughout. */
 
+/* The hidden attribute must win over the .field/.grow-area display rules below. */
+[hidden] {
+  display: none !important;
+}
+
+/* ---- consistent spacing inside panels ---- */
+.panel > p.hint {
+  margin: 0 0 1rem;
+}
+.panel .hint.small {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+}
+.muted {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ---- one field style everywhere ---- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+.field > label,
+.field-label {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.field-label {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+/* Make every control fill its cell so labels and inputs line up. */
+.field input[type="text"],
+.field input[type="file"],
+.field select,
+.field textarea,
+#serial-input {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.45rem 0.6rem;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+.field textarea {
+  font-family: inherit;
+  resize: vertical;
+  min-height: 3.5rem;
+}
+.field input[type="file"] {
+  padding: 0.35rem 0.5rem;
+  font-size: 0.82rem;
+}
+
+/* ---- the shared two-column grid that every row aligns to ---- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.5rem;
+  align-items: start;
+}
+.grid-2 > .col {
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- buttons ---- */
 .button-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
   align-items: center;
-  margin: 0.5rem 0;
+  margin: 0.5rem 0 0;
 }
-
 .generate-row {
   margin-top: 1rem;
+}
+.small-btn {
+  align-self: flex-start;
+  margin-top: 0.1rem;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
 }
 
 .inline-field {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--muted);
 }
-
 .inline-field select {
   background: var(--input-bg);
   border: 1px solid var(--border);
@@ -29,54 +111,47 @@
   color: var(--text);
 }
 
-details.advanced,
-details.icon-details {
-  margin: 0.75rem 0;
-}
-
-details.advanced summary,
-details.icon-details summary {
-  cursor: pointer;
-  color: var(--accent);
-  font-size: 0.9rem;
-}
-
-.banner-area {
-  display: flex;
-  gap: 2rem;
-  flex-wrap: wrap;
+.inline-seed {
   margin-top: 1rem;
 }
 
-.banner-controls {
-  flex: 1 1 320px;
-  min-width: 0;
+details.advanced {
+  margin: 0 0 0.5rem;
+}
+details.advanced summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
 }
 
-.banner-preview {
-  flex: 1 1 320px;
-  min-width: 0;
+/* ---- drop zones: uniform height ---- */
+.drop-zone {
+  margin: 0;
+  min-height: 7rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.drop-zone.has-files {
+  justify-content: flex-start;
 }
 
-.banner-area h3 {
-  margin: 0 0 0.4rem;
-  font-size: 0.95rem;
-}
-
+/* ---- banner previews ---- */
 .preview-row {
   display: flex;
   gap: 1.5rem;
   align-items: flex-start;
   flex-wrap: wrap;
 }
-
-.preview-label {
-  font-size: 0.75rem;
-  color: var(--muted);
-  margin-bottom: 0.3rem;
+.preview-cell {
+  text-align: center;
 }
-
-/* A subtle checkerboard so transparent icon pixels are visible. */
+.preview-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
 .preview-canvas {
   display: inline-block;
   padding: 6px;
@@ -92,23 +167,17 @@ details.icon-details summary {
   background-position: 0 0, 0 6px, 6px -6px, -6px 0;
   line-height: 0;
 }
-
 .preview-canvas canvas {
   display: block;
   image-rendering: pixelated;
 }
 
+/* ---- grow / status ---- */
 .grow-area {
   margin-top: 1.5rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
 }
-
-.grow-area h3 {
-  margin: 0 0 0.4rem;
-  font-size: 0.95rem;
-}
-
 .status.ok {
   color: var(--accent);
 }

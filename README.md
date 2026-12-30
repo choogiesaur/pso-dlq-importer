@@ -20,11 +20,13 @@ only (no Dreamcast).
 2. **Load the quest.** A GameCube quest **`.qst`** (online or download), or the
    quest's **`.bin` + `.dat`** pair. PRS-compressed or raw is detected
    automatically.
-3. **Banner & title.** Set the title shown in the card manager and the game
-   language the quest lists under, and optionally upload a **banner image**
-   (96 × 32, a 3 : 1 strip — any picture is scaled to fit and cropped if its
-   shape doesn't match) and a custom icon (32 × 32, otherwise a download arrow).
-4. **Generate.** Download the two encrypted **`.gci`** files, or import the
+3. **Quest details.** The quest's **name**, **short description** and **long
+   description** are read from its header and filled into editable fields — tweak
+   any of them before converting — along with the game language it lists under.
+4. **Banner & icon.** Optionally upload a **banner image** (96 × 32, a 3 : 1
+   strip — any picture is scaled to fit and cropped if its shape doesn't match)
+   and a custom icon (32 × 32, otherwise a download arrow), with a live preview.
+5. **Generate.** Download the two encrypted **`.gci`** files, or import the
    quest straight into the loaded `.raw` card and download the new card. A small
    card can be **grown** (up to 64 Mbit) in place, keeping every existing save.
 
