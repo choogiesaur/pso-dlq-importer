@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PSO Download Quest Importer</title>
+<link rel="icon" type="image/png" href="./assets/images/favicon.png" />
+<link rel="stylesheet" href="./style.css" />
+<link rel="stylesheet" href="./style-ragol.css" />
+<link rel="stylesheet" href="./style-dlq.css" />
+</head>
+<body>
+<header>
+  <div class="header-actions">
+    <a href="https://www.firas.casa/pso-save-editor/web/">Save editor →</a>
+  </div>
+  <h1>PSO Download Quest Importer</h1>
+  <p class="subtitle">
+    Put a custom download quest onto a Phantasy Star Online GameCube (Episode I &amp; II) memory card, keyed to your
+    character so the game will load it. Everything runs in your browser — nothing is uploaded anywhere.
+  </p>
+</header>
+
+<main>
+  <!-- STEP 1: serial -->
+  <section class="panel">
+    <h2>1. Load your card or character save</h2>
+    <p class="hint">
+      A download quest is encrypted with your player <strong>serial number</strong>, so a card only loads quests built
+      for it. Drop your card or save here to read the serial automatically, or enter it by hand below.
+    </p>
+    <div class="upload-columns">
+      <div class="upload-column">
+        <h3>GameCube</h3>
+        <p class="hint">
+          <strong>Playing on Dolphin?</strong> Drop the whole memory card (<strong>.raw</strong>) — the serial is read
+          from it, and you can write the quest straight back into the same card.
+        </p>
+        <p class="hint">
+          Using separate files? Drop both the <strong>PSO_SYSTEM</strong> and <strong>PSO_CHARACTER</strong>
+          <strong>.gci</strong> files together.
+        </p>
+        <div id="card-drop" class="drop-zone" tabindex="0">
+          <span class="drop-zone-placeholder">Drag a .raw memory card or .gci files here, or click to choose</span>
+          <div id="card-files" class="loaded-files"></div>
+          <input type="file" id="card-input" multiple hidden accept=".raw,.gci,.bin" />
+        </div>
+      </div>
+      <div class="upload-column">
+        <h3>Enter it by hand</h3>
+        <p class="hint">
+          Your serial is the number on your <strong>Hunter's License</strong> (Guild Card). Enter it as the game shows
+          it (decimal).
+        </p>
+        <div class="field">
+          <label for="serial-input">Serial number (decimal)</label>
+          <input type="text" id="serial-input" placeholder="e.g. 12345678" inputmode="numeric" />
+        </div>
+        <div class="button-row">
+          <button type="button" id="serial-apply" class="secondary">Use this serial</button>
+          <button type="button" id="serial-offline" class="secondary">Offline (serial 0)</button>
+        </div>
+        <div id="seed-row" class="field" hidden>
+          <label for="seed-input">Round-1 seed for the character file (hex)</label>
+          <input type="text" id="seed-input" placeholder="needed when only a character .gci is loaded" />
+          <button type="button" id="seed-apply" class="secondary">Read serial with this seed</button>
+        </div>
+      </div>
+    </div>
+    <p id="serial-status" class="status"></p>
+    <p id="serial-error" class="error"></p>
+  </section>
+
+  <!-- STEP 2: quest -->
+  <section class="panel">
+    <h2>2. Choose the quest</h2>
+    <p class="hint">
+      Drop a GameCube quest <strong>.qst</strong> (online or download), or the quest's <strong>.bin</strong> and
+      <strong>.dat</strong> pair. Files may be PRS-compressed (the usual form) or raw — it's detected automatically.
+    </p>
+    <div id="quest-drop" class="drop-zone" tabindex="0">
+      <span class="drop-zone-placeholder">Drag a .qst, or a .bin and .dat, here — or click to choose</span>
+      <div id="quest-files" class="loaded-files"></div>
+      <input type="file" id="quest-input" multiple hidden accept=".qst,.bin,.dat" />
+    </div>
+    <p id="quest-status" class="status"></p>
+    <p id="quest-error" class="error"></p>
+  </section>
+
+  <!-- STEP 3: presentation -->
+  <section class="panel">
+    <h2>3. Banner &amp; title</h2>
+    <div class="field-grid">
+      <div class="field">
+        <label for="title-input">Title (shown in the GameCube card manager)</label>
+        <input type="text" id="title-input" maxlength="31" placeholder="defaults to the quest's own name" />
+      </div>
+      <div class="field">
+        <label for="language-select">Game language the quest lists under</label>
+        <select id="language-select">
+          <option value="english" selected>English (USA)</option>
+          <option value="japanese">Japanese</option>
+          <option value="german">German</option>
+          <option value="french">French</option>
+          <option value="spanish">Spanish</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="banner-area">
+      <div class="banner-controls">
+        <h3>Banner image</h3>
+        <p class="hint">
+          The banner is <strong>96 × 32</strong> pixels (a wide 3 : 1 strip). Any picture works — it's scaled to fit
+          and cropped if the shape doesn't match.
+        </p>
+        <div class="field">
+          <label for="banner-input">Choose a picture (PNG, JPEG, …)</label>
+          <input type="file" id="banner-input" accept="image/*" />
+        </div>
+        <div class="field">
+          <label for="banner-mode">How to fit it</label>
+          <select id="banner-mode">
+            <option value="cover" selected>Fill &amp; crop (recommended)</option>
+            <option value="contain">Fit whole picture (bars)</option>
+            <option value="stretch">Stretch to fit</option>
+          </select>
+        </div>
+        <details class="icon-details">
+          <summary>Optional: custom icon (32 × 32)</summary>
+          <p class="hint">Without one, a small download arrow is drawn. The icon is the little square beside the banner.</p>
+          <div class="field">
+            <label for="icon-input">Choose an icon picture</label>
+            <input type="file" id="icon-input" accept="image/*" />
+          </div>
+          <button type="button" id="icon-reset" class="secondary">Reset to arrow</button>
+        </details>
+      </div>
+      <div class="banner-preview">
+        <h3>Preview</h3>
+        <p class="hint">Exactly what the console stores (colours are reduced to the card's 16-bit format).</p>
+        <div class="preview-row">
+          <div>
+            <div class="preview-label">Banner 96×32</div>
+            <div id="banner-preview" class="preview-canvas"></div>
+          </div>
+          <div>
+            <div class="preview-label">Icon 32×32</div>
+            <div id="icon-preview" class="preview-canvas"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4: output -->
+  <section class="panel">
+    <h2>4. Generate</h2>
+    <p class="hint">
+      The quest becomes a pair of card files: the even index holds the script (.bin), the odd holds the map (.dat).
+    </p>
+    <details class="advanced">
+      <summary>Advanced: card-file index</summary>
+      <div class="field">
+        <label for="index-input">Even index for the pair (.bin = N, .dat = N + 1)</label>
+        <input type="text" id="index-input" placeholder="auto (first free pair from 4)" inputmode="numeric" />
+      </div>
+    </details>
+
+    <div class="button-row generate-row">
+      <button type="button" id="gen-gci" disabled>Download the two .gci files</button>
+      <button type="button" id="gen-card" disabled>Import into the loaded card &amp; download .raw</button>
+    </div>
+    <p id="gen-status" class="status"></p>
+    <p id="gen-error" class="error"></p>
+
+    <div id="grow-area" class="grow-area" hidden>
+      <h3>Memory card space</h3>
+      <p id="card-space" class="hint"></p>
+      <div class="button-row">
+        <label class="inline-field">Grow card to
+          <select id="grow-size">
+            <option value="8">8 Mbit (123 blocks)</option>
+            <option value="16">16 Mbit (251 blocks)</option>
+            <option value="32">32 Mbit (507 blocks)</option>
+            <option value="64" selected>64 Mbit (1019 blocks)</option>
+          </select>
+        </label>
+        <button type="button" id="grow-apply" class="secondary">Grow the loaded card</button>
+      </div>
+      <p class="hint">
+        A 4 Mbit card (the usual size) has room for only a few quests. Growing keeps every existing save; the grown
+        card is used for the import above, and you can download it on its own here.
+      </p>
+      <button type="button" id="grow-download" class="secondary" hidden>Download the grown card</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Getting files on and off real hardware</h2>
+    <p class="hint">
+      Use <a href="https://www.gc-forever.com/wiki/index.php?title=Memory_Card" target="_blank" rel="noopener">GCMM</a> or
+      Swiss to dump your memory card to a <strong>.raw</strong> and to copy the generated <strong>.gci</strong> files
+      back onto the card. Built with the file-format work in
+      <a href="https://github.com/choogiesaur/pso-utils" target="_blank" rel="noopener">pso-utils</a>.
+    </p>
+  </section>
+</main>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

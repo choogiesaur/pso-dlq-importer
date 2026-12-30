@@ -1,0 +1,114 @@
+/* Extra layout for the download-quest importer, on top of the shared
+   style.css / style-ragol.css theme copied from the PSO Save Editor. */
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+.generate-row {
+  margin-top: 1rem;
+}
+
+.inline-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.inline-field select {
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+  color: var(--text);
+}
+
+details.advanced,
+details.icon-details {
+  margin: 0.75rem 0;
+}
+
+details.advanced summary,
+details.icon-details summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.banner-area {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.banner-controls {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.banner-preview {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.banner-area h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+}
+
+.preview-row {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.preview-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+
+/* A subtle checkerboard so transparent icon pixels are visible. */
+.preview-canvas {
+  display: inline-block;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--input-bg);
+  background-image:
+    linear-gradient(45deg, rgba(128, 128, 128, 0.18) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(128, 128, 128, 0.18) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(128, 128, 128, 0.18) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(128, 128, 128, 0.18) 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  line-height: 0;
+}
+
+.preview-canvas canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.grow-area {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.grow-area h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+}
+
+.status.ok {
+  color: var(--accent);
+}
